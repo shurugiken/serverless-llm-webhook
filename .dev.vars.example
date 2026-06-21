@@ -1,0 +1,7 @@
+# Copy to `.dev.vars` for local `wrangler dev`. Never commit real values.
+# In production these are set with `wrangler secret put <NAME>` instead.
+
+LLM_API_KEY="sk-ant-..."
+LLM_MODEL="claude-sonnet-4-6"
+WEBHOOK_SECRET="generate-a-long-random-string"
+CHAT_WEBHOOK_URL="https://discord.com/api/webhooks/000000000/xxxxxxxx"

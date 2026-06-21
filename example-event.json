@@ -1,0 +1,11 @@
+{
+  "secret": "replace-with-your-WEBHOOK_SECRET",
+  "service": "checkout-api",
+  "environment": "production",
+  "severity": "critical",
+  "metric": "p99_latency_ms",
+  "value": 1480,
+  "threshold": 800,
+  "region": "us-east-1",
+  "message": "p99 latency breached the SLO for 5 consecutive minutes"
+}

@@ -1,0 +1,27 @@
+name = "serverless-llm-webhook"
+main = "worker.js"
+compatibility_date = "2026-05-01"
+
+# ---------------------------------------------------------------------------
+# Configuration
+#
+# Non-secret config can live here under [vars]. Secrets MUST NOT — set them with
+# `wrangler secret put <NAME>` so they are encrypted and never committed.
+# ---------------------------------------------------------------------------
+
+[vars]
+# Optional: override the default model. Leave unset to use "claude-sonnet-4-6".
+# LLM_MODEL = "claude-sonnet-4-6"
+
+# ---------------------------------------------------------------------------
+# Secrets (set via the CLI, not here):
+#
+#   wrangler secret put LLM_API_KEY        # Anthropic API key (x-api-key)
+#   wrangler secret put WEBHOOK_SECRET     # shared secret carried in the body
+#   wrangler secret put CHAT_WEBHOOK_URL   # Discord/Slack-style webhook URL
+#
+# For local dev, place the same keys in .dev.vars (gitignored):
+#   LLM_API_KEY="sk-ant-..."
+#   WEBHOOK_SECRET="..."
+#   CHAT_WEBHOOK_URL="https://..."
+# ---------------------------------------------------------------------------
