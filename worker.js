@@ -28,6 +28,11 @@ const CHAT_TIMEOUT_MS = 10_000;
 // Default model when env.LLM_MODEL is not set.
 const DEFAULT_MODEL = "claude-sonnet-4-6";
 
+// Default API base. Override with env.LLM_API_BASE_URL to point at any
+// Anthropic-Messages-compatible endpoint: a self-hosted gateway, a proxy, or
+// an alternate provider that speaks the same /v1/messages API.
+const DEFAULT_API_BASE = "https://api.anthropic.com";
+
 /**
  * Constant-time string comparison.
  *
@@ -91,7 +96,8 @@ const SYSTEM_PROMPT = [
 ].join("\n");
 
 /**
- * Call the Anthropic Messages API and return the concatenated text output.
+ * Call the Anthropic (or Anthropic-compatible) Messages API and return the
+ * concatenated text output.
  *
  * @param {object} event - the parsed, validated event object
  * @param {object} env - Worker environment bindings
@@ -105,7 +111,9 @@ async function summarizeEvent(event, env) {
     JSON.stringify(event),
   ].join("\n");
 
-  const resp = await fetch("https://api.anthropic.com/v1/messages", {
+  // Trailing slashes are stripped so both ".../api" and ".../api/" work.
+  const base = (env.LLM_API_BASE_URL || DEFAULT_API_BASE).replace(/\/+$/, "");
+  const resp = await fetch(`${base}/v1/messages`, {
     method: "POST",
     headers: {
       "content-type": "application/json",

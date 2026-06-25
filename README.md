@@ -64,6 +64,7 @@ flowchart TD
 | ------------------ | ------------- | ------------------------------------------------------- |
 | `LLM_API_KEY`      | secret        | Anthropic API key, sent as the `x-api-key` header.      |
 | `LLM_MODEL`        | var (optional)| Model id. Defaults to `claude-sonnet-4-6`.              |
+| `LLM_API_BASE_URL` | var (optional)| Messages API base URL. Defaults to `https://api.anthropic.com`. Point it at any Anthropic-Messages-compatible endpoint — a self-hosted gateway, a proxy, or an alternate provider — without touching code. |
 | `WEBHOOK_SECRET`   | secret        | Shared secret the client carries in the request body.   |
 | `CHAT_WEBHOOK_URL` | secret        | Discord/Slack-style webhook URL for delivery.           |
 
